@@ -1,0 +1,27 @@
+version: '3.6'
+
+services:
+  backend:
+    build: backend
+    hostname: backend-host
+    ports:
+      - "8000:8000"
+    networks:
+      - ares-network
+
+  frontend:
+    build: frontend
+    hostname: frontend-host
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    environment:
+      - BACKEND_URL=http://backend:8000/api
+    depends_on:
+      - backend
+    networks:
+      - ares-network
+
+networks:
+  ares-network: {}
